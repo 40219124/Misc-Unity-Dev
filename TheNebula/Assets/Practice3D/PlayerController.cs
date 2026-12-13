@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour
 
     private void PhysicsInputResponse()
     {
-        Vector3 bodyVel = Body.velocity;
+        Vector3 bodyVel = Body.linearVelocity;
         Vector2 currVel = new Vector2(bodyVel.x, bodyVel.z);
         Vector2 desiredVel = inputDir * Speed;
         if (desiredVel != currVel)
@@ -76,12 +76,12 @@ public class PlayerController : MonoBehaviour
                 accel = changeVel;
             }
 
-            Body.velocity += new Vector3(accel.x, 0, accel.y);
+            Body.linearVelocity += new Vector3(accel.x, 0, accel.y);
         }
 
         if (SpacePushed)
         {
-            Body.velocity += Vector3.up * JumpVelocity;
+            Body.linearVelocity += Vector3.up * JumpVelocity;
             SpacePushed = false;
         }
     }
@@ -89,14 +89,14 @@ public class PlayerController : MonoBehaviour
     private void GravityUpdate()
     {
         Vector3 gravity = Physics.gravity;
-        if (Body.velocity.y < 0)
+        if (Body.linearVelocity.y < 0)
         {
             gravity *= 2f;
         }
         Body.AddForce(gravity * Body.mass);
-        if(Body.velocity.y < -5f)
+        if(Body.linearVelocity.y < -5f)
         {
-            Body.velocity += Vector3.up * (-5f - Body.velocity.y);
+            Body.linearVelocity += Vector3.up * (-5f - Body.linearVelocity.y);
         }
     }
 }
