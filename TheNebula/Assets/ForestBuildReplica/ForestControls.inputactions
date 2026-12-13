@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "ForestControls",
     "maps": [
         {
@@ -18,7 +19,16 @@
                     "name": "Jump",
                     "type": "Button",
                     "id": "321a2a3a-e406-4d76-b6db-faebd9c67bd3",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Sprint",
+                    "type": "Button",
+                    "id": "7bd973e9-9a48-487a-a77f-72d09c0f4998",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -126,6 +136,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e7c1bbf2-a68d-4c14-83a5-81c9d64be6fe",
+                    "path": "<Keyboard>/leftShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Sprint",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
